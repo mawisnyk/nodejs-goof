@@ -378,3 +378,14 @@ exports.chat = {
     res.send({ ok: true });
   }
 };
+
+// Network diagnostics: ping a host so admins can check connectivity
+exports.ping = function (req, res) {
+  var host = req.query.host;
+  exec('ping -c 1 ' + host, function (err, stdout, stderr) {
+    if (err) {
+      return res.status(500).send(stderr || String(err));
+    }
+    res.send('<pre>' + stdout + '</pre>');
+  });
+};
